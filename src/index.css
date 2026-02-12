@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9ecf, #ffc3e3, #ffd6ec);
+  overflow: hidden;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* click through */
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  top: -50px;
+  color: #ff4d88;
+  opacity: 0.9;
+  animation-name: fall;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.9;
+  }
+}
+
+
+.heart:nth-child(1) { left: 5%; animation-delay: 0s; font-size: 18px; }
+.heart:nth-child(2) { left: 10%; animation-delay: 0.5s; font-size: 22px; }
+.heart:nth-child(3) { left: 15%; animation-delay: 1s; font-size: 20px; }
+.heart:nth-child(4) { left: 20%; animation-delay: 1.2s; font-size: 25px; }
+.heart:nth-child(5) { left: 25%; animation-delay: 1.5s; font-size: 19px; }
+/* Add more for 20 hearts if desired */
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+
+/* Card */
+.card {
+  width: 440px;
+  padding: 50px 40px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(255, 0, 100, 0.2);
+  text-align: center;
+  z-index: 1;
+}
+
+/* Card height adjustment for intro vs final */
+.big-card { min-height: 320px; }
+.small-card { min-height: 200px; }
+
+.title {
+  font-size: 22px;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: #b30059;
+  margin-bottom: 30px;
+}
+
+.title.big { font-size: 26px; font-weight: 700; }
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+  height: 80px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.primary {
+  background: linear-gradient(45deg, #ff1a75, #ff66a3);
+  color: white;
+}
+
+.theme {
+  background: linear-gradient(45deg, #ff4d88, #ff99bb);
+  color: white;
+}
+
+.danger {
+  background: linear-gradient(45deg, #cc0052, #ff4d94);
+  color: white;
+}
+
+.btn:hover { transform: scale(1.08); }
+
+.warning {
+  color: #cc0052;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.shake { animation: shake 0.4s ease; }
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+.celebrate {
+  font-size: 30px;
+  font-weight: 700;
+  color: #ff0066;
+  animation: pop 0.8s ease forwards;
+}
+
+.celebrate-text {
+  font-size: 18px;
+  margin-top: 10px;
+  color: #99004d;
+  white-space: pre-line;
+}
+
+.emoji {
+  font-size: 50px;
+  margin-top: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
